@@ -1,0 +1,34 @@
+name: Auto Train Model
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'train.py'  # 只有改 train.py 才觸發，避免自己 push README 造成無限迴圈！
+
+permissions:
+  contents: write  # 允許 GitHub Action 把更新後的 README 推回 repo
+
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 1. 取得程式碼
+        uses: actions/checkout@v4
+
+      - name: 2. 安裝 Python 與套件
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install scikit-learn
+
+      - name: 3. 執行訓練並更新戰績
+        run: python train.py
+
+      - name: 4. 自動 Commit 並 Push 最新戰績回 GitHub
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+          git add README.md
+          git commit -m "chore: update model score" || exit 0
+          git push
