@@ -13,7 +13,7 @@ X_train, X_test, y_train, y_test = train_test_split(
 )
 
 # 2. 訓練模型（每次改這裡的超參數，push 上去就能看分數變化！）
-model = RandomForestClassifier(n_estimators=50, max_depth=3, random_state=42)
+model = RandomForestClassifier(n_estimators=150, max_depth=4, random_state=42)
 model.fit(X_train, y_train)
 
 # 3. 評估準確率
